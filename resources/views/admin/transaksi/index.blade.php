@@ -34,6 +34,7 @@
                 <option value="">Semua Status</option>
                 <option value="lunas" {{ request('status_pembayaran') === 'lunas' ? 'selected' : '' }}>Lunas</option>
                 <option value="pending" {{ request('status_pembayaran') === 'pending' ? 'selected' : '' }}>Pending</option>
+                <option value="batal" {{ request('status_pembayaran') === 'batal' ? 'selected' : '' }}>Batal</option>
             </select>
         </div>
         <div class="flex gap-2">
@@ -125,6 +126,8 @@
                     <td class="px-4 py-3">
                         @if($p->status_pembayaran === 'lunas')
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">Lunas</span>
+                        @elseif($p->status_pembayaran === 'batal')
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700">Batal</span>
                         @else
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Pending</span>
                         @endif

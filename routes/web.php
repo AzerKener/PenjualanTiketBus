@@ -106,6 +106,7 @@ Route::prefix('sales')->name('sales.')->middleware(['auth', 'role:Sales'])->grou
     Route::patch('/transaksi/{pemesanan}/tolak', [Sales\TransaksiController::class, 'tolak'])->name('transaksi.tolak');
     Route::get('/transaksi/{pemesanan}/etiket', [Sales\TransaksiController::class, 'etiket'])->name('transaksi.etiket');
     Route::get('/laporan',                      [Sales\LaporanController::class,    'index'])->name('laporan.index');
+    Route::get('/laporan/export-csv',           [Sales\LaporanController::class,    'exportCsv'])->name('laporan.exportCsv');
     Route::get('/akun',                         [Sales\AkunController::class,       'index'])->name('akun.index');
 });
 

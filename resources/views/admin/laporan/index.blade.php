@@ -1,11 +1,13 @@
-@extends('layouts.admin')
+@extends($layout ?? 'layouts.admin')
+@section('title', 'Laporan per Pool')
 @section('page-title', 'Laporan per Pool')
 @section('page-subtitle', 'Filter rute, bus, dan penumpang berdasarkan pool')
 
 @section('content')
+@php $laporanRoutePrefix = $routePrefix ?? 'admin'; @endphp
 {{-- Filter --}}
 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 mb-5">
-    <form method="GET" action="{{ route('admin.laporan.index') }}"
+    <form method="GET" action="{{ route($laporanRoutePrefix . '.laporan.index') }}"
         class="flex flex-wrap gap-3 items-end">
         <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Pool</label>
@@ -34,12 +36,12 @@
                 class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors shadow-sm">
                 Tampilkan
             </button>
-            <a href="{{ route('admin.laporan.index') }}"
+            <a href="{{ route($laporanRoutePrefix . '.laporan.index') }}"
                 class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-medium transition-colors shadow-sm">
                 Reset
             </a>
             <div class="h-9 w-px bg-slate-200 mx-1"></div>
-            <a href="{{ route('admin.laporan.exportCsv', request()->all()) }}"
+            <a href="{{ route($laporanRoutePrefix . '.laporan.exportCsv', request()->all()) }}"
                 class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors shadow-sm flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 Export CSV
